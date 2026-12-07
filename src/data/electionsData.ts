@@ -47,7 +47,7 @@ Již na podzim 1920 však v ČSDSD propukl hluboký rozkol mezi demokratickým k
         shortName: 'ČSL (Lidovci)',
         fullName: 'Československá strana lidová',
         ideology: 'Křesťanský socialismus, křesťanská demokracie, katolicismus',
-        leaders: ['Jan Šrámek', 'Bohumil Stašek', 'Alois Kříž'],
+        leaders: ['Jan Šrámek', 'Bohumil Stašek', 'Mořic Hruban'],
         color: '#eab308',
         historicalPercentage: 7.5,
         historicalSeats: 21,
@@ -84,7 +84,7 @@ Již na podzim 1920 však v ČSDSD propukl hluboký rozkol mezi demokratickým k
       {
         id: 'dsap',
         shortName: 'DSAP (Něm. soc. dem.)',
-        fullName: 'Deutsche sozialdemokratische Arbeiterpartei',
+        fullName: 'Deutsche sozialdemokratische Arbeiterpartei in der Tschechoslowakischen Republik',
         ideology: 'Sociální demokracie, práva německojazyčné menšiny',
         leaders: ['Ludwig Czech', 'Josef Seliger'],
         color: '#b91c1c',
@@ -668,7 +668,7 @@ Klement Gottwald se stal předsedou koaliční vlády Národní fronty. Komunist
         ideology: 'Národní socialismus, masarykovská demokracie, vlastenectví',
         leaders: ['Petr Zenkl', 'Prokop Drtina', 'Hubert Ripka'],
         color: '#f97316',
-        historicalPercentage: 18.37,
+        historicalPercentage: 18.29,
         historicalSeats: 55,
         description: 'Hlavní česká nekomunistická a protitotalitní síla poválečného období, která navazovala na myšlenkový odkaz zakladatelů státu T. G. Masaryka a prezidenta Edvarda Beneše. Jejími čelnými představiteli byli Petr Zenkl, ministr spravedlnosti Prokop Drtina a ministr zahraničního obchodu Hubert Ripka. Opírala se o úředníky, učitele, živnostníky a svobodomyslnou městskou inteligenci. Důsledně bránila nezávislost soudnictví, svobodu tisku a parlamentní pluralitu. Hájila soukromé vlastnictví drobných a středních podniků a odmítala další vlny znárodňování po dekretech z roku 1945.',
         programHighlight: 'Zastavení dalšího znárodňování, právní stát, ochrana živností a rovnováha mezi Východem a Západem.',
@@ -683,7 +683,7 @@ Klement Gottwald se stal předsedou koaliční vlády Národní fronty. Komunist
         color: '#eab308',
         historicalPercentage: 15.64,
         historicalSeats: 46,
-        description: 'Tradiční křesťanskodemokratická strana, která byla jedinou povolenou nelevicovou formací v českých zemích v rámci Národní fronty. V čele stál zkušený předválečný politik a premiér exilové vlády v Londýně msgre. Jan Šrámek a František Hála. Silnou oporu měla na moravském venkově, mezi katolickými rolníky, věřícími a řemeslníky. Byla jedním z hlavních útočišť bývalých voličů zakázané agrární strany. Vystupovala jako nekompromisní obránce náboženské svobody, církevních škol a rodinných hodnot a varovala před marxistickou totalitou a protikřesťanským materialismem.',
+        description: 'Tradiční křesťanskodemokratická strana, která byla jedinou povolenou nelevicovou formací v českých zemích v rámci Národní fronty. V čele stál zkušený předválečný politik a premiér exilové vlády v Londýně Msgr. Jan Šrámek a František Hála. Silnou oporu měla na moravském venkově, mezi katolickými rolníky, věřícími a řemeslníky. Byla jedním z hlavních útočišť bývalých voličů zakázané agrární strany. Vystupovala jako nekompromisní obránce náboženské svobody, církevních škol a rodinných hodnot a varovala před marxistickou totalitou a protikřesťanským materialismem.',
         programHighlight: 'Obrana křesťanských rodinných hodnot, ochrana soukromého vlastnictví a svobodné volby bez diktátu.',
         wikipediaUrl: 'https://cs.wikipedia.org/wiki/KDU-%C4%8CSL'
       },
@@ -722,7 +722,7 @@ Klement Gottwald se stal předsedou koaliční vlády Národní fronty. Komunist
         color: '#991b1b',
         historicalPercentage: 6.89,
         historicalSeats: 21,
-        description: 'Nominálně samostatná, ve skutečnosti však plně podřízená slovenská odnož KSČ vedená Viliamem Širokým, Gustávem Husákem a Karolem Šmidkem. Těžila ze své účasti v Slovenském národním povstání, avšak v hluboce věřícím slovenském prostředí utrpěla ve volbách porážku od Demokratické strany (získala 30 % hlasů na Slovensku). Ve spolupráci s pražským ústředím KSČ následně prosadila třetí pražskou dohodu, která výrazně omezila pravomoci slovenských orgánů a podřídila Sbor pověřenců centrální vládě.',
+        description: 'Nominálně samostatná, ve skutečnosti však plně podřízená slovenská odnož KSČ vedená Viliamem Širokým, Gustávem Husákem a Karolem Šmidkem. Těžila ze své účasti ve Slovenském národním povstání, avšak v hluboce věřícím slovenském prostředí utrpěla ve volbách porážku od Demokratické strany (získala 30 % hlasů na Slovensku). Ve spolupráci s pražským ústředím KSČ následně prosadila třetí pražskou dohodu, která výrazně omezila pravomoci slovenských orgánů a podřídila Sbor pověřenců centrální vládě.',
         programHighlight: 'Socializace, centralizace moci v rukou komunistů a potlačení vlivu církve na Slovensku.',
         wikipediaUrl: 'https://cs.wikipedia.org/wiki/Komunistick%C3%A1_strana_Slovenska_(1939)'
       }
@@ -1220,7 +1220,7 @@ Klement Gottwald se stal předsedou koaliční vlády Národní fronty. Komunist
     historicalContext: `V červnu 1990 zažilo Československo první skutečně svobodné volby od roku 1946. V euforické atmosféře po sametové revoluci (listopad 1989), zrušení článku 4 Ústavy o vedoucí úloze KSČ a zvolení Václava Havla prezidentem se k volebním urnám dostavilo 96,8 % oprávněných voličů.
 
 Volby fungovaly především jako plebiscit o odmítnutí čtyřicetileté komunistické totality. Za širokým deštníkem revolučních hnutí (Občanské fórum v Česku, Verejnosť proti násiliu na Slovensku) se však již rýsovaly klíčové střety: Jak rychle přejít na tržní ekonomiku? Má se zvolit radikální cesta (Václav Klaus) nebo opatrnější sociální varianta (Valtr Komárek)? Jak se vypořádat s exponenty totality a tajnou policií StB (lustrace)? A jak uspořádat vztahy mezi Čechy a Slováky po vypjaté „pomlčkové válce“?`,
-    outcomeSummary: `Občanské fórum (OF) v Česku získalo 53,15 % hlasů do Sněmovny lidu FS (celostátně 36,05 %), zatímco na Slovensku zvítězila Verejnosť proti násiliu (VPN) s 32,54 %. Komunistická strana (KSČS) skončila s 13,6 % druhá, což potvrdilo přítomnost nezanedbatelného postkomunistického elektorátu. Výrazného úspěchu dosáhlo na Moravě moravistické Hnutí za samosprávnou demokracii (HSD-SMS) s více než 10 % hlasů do Sněmovny lidu v ČR.
+    outcomeSummary: `Občanské fórum (OF) v Česku získalo 53,15 % hlasů do Sněmovny lidu FS (celostátně 36,20 %), zatímco na Slovensku zvítězila Verejnosť proti násiliu (VPN) s 32,54 %. Komunistická strana (KSČS) skončila s 13,6 % druhá, což potvrdilo přítomnost nezanedbatelného postkomunistického elektorátu. Výrazného úspěchu dosáhlo na Moravě moravistické Hnutí za samosprávnou demokracii (HSD-SMS), které získalo 7,89 % hlasů do Sněmovny lidu v ČR (více než 10 % získalo až ve volbách do České národní rady).
 
 Byla vytvořena koaliční federální vláda v čele s Marianem Čalfou (OF/VPN). Volby roku 1990 potvrdily návrat Československa k demokracii, ale mandát na dva roky předznamenal dramatické události: rozpad revolučních hnutí, spor o kuponovou privatizaci a následný rozpad společného státu v roce 1992.`,
     parties: [
@@ -1231,7 +1231,7 @@ Byla vytvořena koaliční federální vláda v čele s Marianem Čalfou (OF/VPN
         ideology: 'Široké antiautoritářské hnutí, liberální demokracie, tržní reformy',
         leaders: ['Václav Klaus', 'Jiří Dienstbier', 'Jan Urban', 'Petr Pithart'],
         color: '#2563eb',
-        historicalPercentage: 36.05,
+        historicalPercentage: 36.20,
         historicalSeats: 68,
         description: 'Široké spontánní občanské hnutí, které se zrodilo během studentských a divadelních demonstrací v listopadu 1989 jako hlavní mluvčí sametové revoluce. Sjednotilo disidenty z Charty 77, reformní komunisty z roku 1968, nezávislé ekonomy i nestranické osobnosti. V čele stáli Václav Klaus, Jiří Dienstbier, Jan Urban či Petr Pithart. V prvních svobodných volbách v červnu 1990 zvítězilo se ziskem více než 53 % hlasů v ČR. Jeho prioritou byla obnova pluralitní demokracie, právního státu a rychlý návrat Československa do svobodné Evropy prostřednictvím zásadní transformace centrálně plánované ekonomiky na tržní hospodářství.',
         programHighlight: 'Návrat do Evropy, právní stát, rychlá privatizace a tržní ekonomika, svoboda jednotlivce.',
@@ -1244,22 +1244,22 @@ Byla vytvořena koaliční federální vláda v čele s Marianem Čalfou (OF/VPN
         ideology: 'Občanské demokratické hnutí, humanismus, reformismus',
         leaders: ['Fedor Gál', 'Vladimír Mečiar', 'Marián Čalfa', 'Milan Kňažko'],
         color: '#0284c7',
-        historicalPercentage: 8.56,
+        historicalPercentage: 10.38,
         historicalSeats: 19,
         description: 'Slovenský revoluční partner Občanského fóra, který vedl sametovou revoluci na Slovensku a v červnu 1990 na Slovensku vyhrálo volby (získalo 32,5 % hlasů). Vzniklo v bratislavské Umelecké besedě a jeho vůdčími postavami byli sociolog Fedor Gál, herec Milan Kňažko, premiér Vladimír Mečiar a federální premiér Marián Čalfa. Hnutí prosazovalo demokratizaci, lidská práva a integraci do evropských struktur, přičemž kladlo důraz na zrovnoprávnění slovenské národní identity v moderní federaci a na sociální citlivost ekonomických reforem v podmínkách zranitelného slovenského průmyslu.',
         programHighlight: 'Demokratizace společnosti, federalismus s respektem k slovenské svébytnosti a sociálně citlivá transformace.',
-        wikipediaUrl: 'https://cs.wikipedia.org/wiki/Verejno%C4%BE_proti_n%C3%A1siliu'
+        wikipediaUrl: 'https://cs.wikipedia.org/wiki/Verejnos%C5%A5_proti_n%C3%A1siliu'
       },
       {
         id: 'kscs',
-        shortName: 'KSČS',
+        shortName: 'KSČ',
         fullName: 'Komunistická strana Československa',
         ideology: 'Demokratický socialismus, reformní komunismus, obhajoba socialismu',
-        leaders: ['Ladislav Adamec', 'Vasil Mohorita', 'Jiří Svoboda'],
+        leaders: ['Ladislav Adamec', 'Vasil Mohorita', 'Jiří Machalík'],
         color: '#dc2626',
         historicalPercentage: 13.59,
         historicalSeats: 23,
-        description: 'Původní státostrana, která po listopadu 1989 ztratila ústavní monopol na moc a ocitla se v opozici. Prošla taktickou federalizací (vznikla KSČM v Česku a KSS na Slovensku) a do jejího čela se postavili Ladislav Adamec, Vasil Mohorita a filmový režisér Jiří Svoboda. Volební zisk přes 13,5 % hlasů potvrdil existenci silného disciplinovaného elektorátu bývalých členů, aparátčíků i občanů obávajících se kapitalismu. Strana nabízela reformní komunismus a demokratický socialismus, bránila sociální jistoty a varovala před masovou nezaměstnaností, plošnými lustracemi a výprodejem národního bohatství zahraničnímu kapitálu.',
+        description: 'Původní státostrana, která po listopadu 1989 ztratila ústavní monopol na moc a ocitla se v opozici. Do červnových voleb 1990 šla ještě pod původní zkratkou KSČ s nově ustavenou územní organizací KSČM v českých zemích v čele s Jiřím Machalíkem a KSS na Slovensku, přičemž ve vedení federální strany stáli Ladislav Adamec a Vasil Mohorita; na KSČS se přejmenovala krátce po volbách. Volební zisk přes 13,5 % hlasů potvrdil existenci silného disciplinovaného elektorátu bývalých členů, aparátčíků i občanů obávajících se kapitalismu. Strana nabízela reformní komunismus a demokratický socialismus, bránila sociální jistoty a varovala před masovou nezaměstnaností, plošnými lustracemi a výprodejem národního bohatství zahraničnímu kapitálu.',
         programHighlight: 'Zachování sociálních jistot, odpor k divoké privatizaci a plošným lustracím, vojenská neutralita.',
         wikipediaUrl: 'https://cs.wikipedia.org/wiki/Komunistick%C3%A1_strana_%C4%8Ceskoslovenska'
       },
@@ -1270,9 +1270,9 @@ Byla vytvořena koaliční federální vláda v čele s Marianem Čalfou (OF/VPN
         ideology: 'Křesťanská demokracie, sociálně-tržní hospodářství, etika',
         leaders: ['Josef Bartončík', 'Ján Čarnogurský', 'Václav Benda'],
         color: '#eab308',
-        historicalPercentage: 10.84,
+        historicalPercentage: 11.97,
         historicalSeats: 20,
-        description: 'Předvolební koalice křesťanskodemokratických sil v ČSFR. V českých zemích tvořila KDU volební svazek tradiční Československé strany lidové (ČSL), Křesťanskodemokratické strany Václava Bendy (KDS) a nezávislých křesťanů. Těsně před volbami v době volebního moratoria ji výrazně zasáhla aféra jejího lídra Josefa Bartončíka, obviněného z tajné spolupráce s StB. Na Slovensku naopak samostatné KDH vedené disidentem Jánem Čarnogurským zaznamenalo značný úspěch (druhá nejsilnější strana s 19 % hlasů). Hnutí hájilo křesťanskou etiku, restituce zabaveného majetku, ochranu tradiční rodiny a sociálně-tržní hospodářství.',
+        description: 'Dva samostatně kandidující sesterské křesťanskodemokratické subjekty v ČSFR: volební koalice KDU v ČR a samostatné hnutí KDH na Slovensku. V českých zemích tvořila KDU volební svazek tradiční Československé strany lidové (ČSL), Křesťanskodemokratické strany Václava Bendy (KDS) a nezávislých křesťanů. Těsně před volbami v době volebního moratoria ji výrazně zasáhla aféra jejího lídra Josefa Bartončíka, obviněného z tajné spolupráce s StB. Na Slovensku naopak samostatné KDH vedené disidentem Jánem Čarnogurským zaznamenalo značný úspěch (druhá nejsilnější strana s 19 % hlasů). Oba subjekty hájily křesťanskou etiku, restituce zabaveného majetku, ochranu tradiční rodiny a sociálně-tržní hospodářství.',
         programHighlight: 'Restituce církevního a soukromého majetku, ochrana rodiny, křesťanská morálka a sociálně-tržní řád.',
         wikipediaUrl: 'https://cs.wikipedia.org/wiki/KDU-%C4%8CSL'
       },
@@ -1283,9 +1283,9 @@ Byla vytvořena koaliční federální vláda v čele s Marianem Čalfou (OF/VPN
         ideology: 'Moravský regionalismus, samospráva, decentralizace',
         leaders: ['Boleslav Bárta', 'Jaroslav Mezník'],
         color: '#9333ea',
-        historicalPercentage: 5.39,
+        historicalPercentage: 5.38,
         historicalSeats: 9,
-        description: 'Největší překvapení voleb 1990 zastupující moravský regionalismus. Vzniklo na vlně odporu proti centralistickému řízení z Prahy a za jeho vzestupem stál brněnský psycholog a disident Boleslav Bárta. Na Moravě získalo silnou podporu (v Jihomoravském kraji téměř 30 % hlasů) a celostátně obsadilo 9 křesel ve Sněmovně lidu a 16 mandátů v České národní radě. Požadovalo nápravu zrušení zemského zřízení z roku 1949, obnovu moravskoslezské samosprávy, zemský sněm, daňovou autonomii a přeměnu ČSFR na trojspolkovou federaci (Čechy, Morava a Slezsko, Slovensko).',
+        description: 'Největší překvapení voleb 1990 zastupující moravský regionalismus. Vzniklo na vlně odporu proti centralistickému řízení z Prahy a za jeho vzestupem stál brněnský psycholog Boleslav Bárta. Na Moravě získalo silnou podporu (v Jihomoravském kraji téměř 30 % hlasů) a celostátně obsadilo 9 křesel ve Sněmovně lidu a 22 mandátů v České národní radě. Požadovalo nápravu zrušení zemského zřízení z roku 1949, obnovu moravskoslezské samosprávy, zemský sněm, daňovou autonomii a přeměnu ČSFR na trojspolkovou federaci (Čechy, Morava a Slezsko, Slovensko).',
         programHighlight: 'Obnova moravskoslezské samosprávy, trojfederace (Čechy, Morava a Slezsko, Slovensko) a zemský sněm.',
         wikipediaUrl: 'https://cs.wikipedia.org/wiki/Hnut%C3%AD_za_samospr%C3%A1vnou_demokracii_%E2%80%93_Spole%C4%8Dnost_pro_Moravu_a_Slezsko'
       },
@@ -1296,9 +1296,9 @@ Byla vytvořena koaliční federální vláda v čele s Marianem Čalfou (OF/VPN
         ideology: 'Slovenský nacionalismus, suverenita',
         leaders: ['Víťazoslav Móric', 'Stanislav Pánis'],
         color: '#84cc16',
-        historicalPercentage: 3.67,
+        historicalPercentage: 3.50,
         historicalSeats: 6,
-        description: 'Národně orientovaná strana, která se přihlásila k odkazu historické SNS z 19. století a zaujala radikální pozice na slovenské politické scéně. V jejím čele stáli Víťazoslav Móric a Stanislav Pánis. V prvních volbách získala 14 % hlasů na Slovensku a jako jediná relevantní parlamentní formace otevřeně zpochybňovala smysl společného československého státu. Požadovala úplné osamostatnění Slovenska, uzákonění slovenštiny jako jediného úředního jazyka bez výjimek pro menšiny a svrchovanou slovenskou reprezentaci v mezinárodních institucích.',
+        description: 'Národně orientovaná strana, která se přihlásila k odkazu historické SNS z 19. století a zaujala radikální pozice na slovenské politické scéně. V jejím čele stáli Víťazoslav Móric a Stanislav Pánis. V prvních volbách získala téměř 11 % hlasů na Slovensku a jako jediná relevantní parlamentní formace otevřeně zpochybňovala smysl společného československého státu. Požadovala úplné osamostatnění Slovenska, uzákonění slovenštiny jako jediného úředního jazyka bez výjimek pro menšiny a svrchovanou slovenskou reprezentaci v mezinárodních institucích.',
         programHighlight: 'Plná státní suverenita Slovenska, slovenština jako jediný úřední jazyk a samostatné vystupování v zahraničí.',
         wikipediaUrl: 'https://cs.wikipedia.org/wiki/Slovensk%C3%A1_n%C3%A1rodn%C3%A1_strana'
       },
@@ -1307,11 +1307,11 @@ Byla vytvořena koaliční federální vláda v čele s Marianem Čalfou (OF/VPN
         shortName: 'ČSS (Socialisté)',
         fullName: 'Československá strana socialistická',
         ideology: 'Středový sociální liberalismus, reformismus',
-        leaders: ['Jiří Vyvadil', 'Milan Nevima'],
+        leaders: ['Jiří Vyvadil', 'Jan Škoda'],
         color: '#ea580c',
-        historicalPercentage: 2.68,
+        historicalPercentage: 1.88,
         historicalSeats: 0,
-        description: 'Historická národně-sociální strana, která v dobách komunistického režimu přežívala v Národní frontě jako satelitní formace. V listopadu 1989 sehrála významnou roli, když se její vedení postavilo režimu a propůjčilo balkón svého nakladatelství Melantrich na Václavském náměstí Václavu Havlovi a Občanskému fóru pro masové demonstrace. Ve svobodné soutěži v červnu 1990 ji vedli Jiří Vyvadil a Milan Nevima. Nabízela středový národní reformismus, obranu sociálních práv a zájmy zaměstnanců, avšak se ziskem 2,7 % hlasů v ČR nepřekročila nově zavedenou 5% uzavírací klauzuli.',
+        description: 'Historická národně-sociální strana, která v dobách komunistického režimu přežívala v Národní frontě jako satelitní formace. V listopadu 1989 sehrála významnou roli, když se její vedení postavilo režimu a propůjčilo balkón svého nakladatelství Melantrich na Václavském náměstí Václavu Havlovi a Občanskému fóru pro masové demonstrace. Ve svobodné soutěži v červnu 1990 ji vedli Jiří Vyvadil a Jan Škoda. Nabízela středový národní reformismus, obranu sociálních práv a zájmy zaměstnanců, avšak se ziskem 2,75 % hlasů v ČR (1,88 % celostátně) nepřekročila nově zavedenou 5% uzavírací klauzuli.',
         programHighlight: 'Postupná sociálně-tržní transformace, posílení národní hrdosti a ochrana zaměstnanců.',
         wikipediaUrl: 'https://cs.wikipedia.org/wiki/%C4%8Ceskoslovensk%C3%A1_strana_socialistick%C3%A1'
       },
@@ -1320,11 +1320,11 @@ Byla vytvořena koaliční federální vláda v čele s Marianem Čalfou (OF/VPN
         shortName: 'SZ (Zelení)',
         fullName: 'Strana zelených',
         ideology: 'Environmentální politika, ekologie, antinukleární hnutí',
-        leaders: ['Aleš Šulc', 'Jaroslav Slanec'],
+        leaders: ['Jan Jegla', 'Jan Martin Ječmínek'],
         color: '#16a34a',
-        historicalPercentage: 3.1,
+        historicalPercentage: 3.13,
         historicalSeats: 0,
-        description: 'Ekologická formace zrozená bezprostředně po sametové revoluci v reakci na kritický stav životního prostředí po čtyřicetileté komunistické vládě – zdevastované ovzduší, kyselé deště, zničené lesy v Krušných horách a chronicky nemocné děti v uhelných pánvích severních Čech. Zpočátku se těšila široké podpoře veřejnosti, před volbami ji však oslabily vnitřní spory a ideová neujasněnost mezi pravicovými a levicovými proudy. S výsledkem 3,1 % hlasů zůstala těsně pod 5% hranicí, avšak její témata ochrany klimatu a čistého vzduchu zásadně ovlivnila vládní program nového kabinetu.',
+        description: 'Ekologická formace zrozená bezprostředně po sametové revoluci v reakci na kritický stav životního prostředí po čtyřicetileté komunistické vládě – zdevastované ovzduší, kyselé deště, zničené lesy v Krušných horách a chronicky nemocné děti v uhelných pánvích severních Čech. Zpočátku se těšila široké podpoře veřejnosti, před volbami ji však oslabily vnitřní spory a ideová neujasněnost mezi pravicovými a levicovými proudy. S výsledkem 3,10 % hlasů v ČR (3,13 % celostátně) zůstala těsně pod 5% hranicí, avšak její témata ochrany životního prostředí a čistého vzduchu zásadně ovlivnila vládní program nového kabinetu.',
         programHighlight: 'Okamžité zastavení těžby uhlí v severních Čechách, ochrana ovzduší a pitné vody jako vládní priorita.',
         wikipediaUrl: 'https://cs.wikipedia.org/wiki/Strana_zelen%C3%BDch'
       }
