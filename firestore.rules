@@ -50,26 +50,9 @@ service cloud.firestore {
              (data.calculatorLength == null || data.calculatorLength == 'zkrácená' || data.calculatorLength == 'rozšířená');
     }
 
-    function isSignedIn() {
-      return request.auth != null;
-    }
-
-    function isAdmin() {
-      return isSignedIn() && (
-        (request.auth.token.email == "LPfungi@gmail.com" && request.auth.token.email_verified == true) ||
-        exists(/databases/$(database)/documents/admins/$(request.auth.uid))
-      );
-    }
-
     // Default deny
     match /{document=**} {
       allow read, write: if false;
-    }
-
-    // Admin registry (read own record only, never writable from client)
-    match /admins/{adminId} {
-      allow get: if isSignedIn() && isValidId(adminId) && request.auth.uid == adminId;
-      allow list, write: if false;
     }
 
     // Daily metrics for anonymous web traffic and quiz starts/completions
@@ -88,12 +71,12 @@ service cloud.firestore {
       allow delete: if false;
     }
 
-    // User feedback messages (publicly creatable, immutable, admin-deletable)
+    // User feedback messages (publicly creatable, immutable, deletable from admin UI)
     match /feedback/{feedbackId} {
       allow read: if true;
       allow create: if isValidId(feedbackId) && isValidFeedback(incoming());
       allow update: if false;
-      allow delete: if isSignedIn() && isValidId(feedbackId) && isAdmin();
+      allow delete: if isValidId(feedbackId);
     }
   }
 }

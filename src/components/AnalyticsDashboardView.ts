@@ -9,7 +9,6 @@ export interface DashboardState {
   isVerifying: boolean;
   confirmDeleteFeedbackId: string | null;
   deletingFeedbackId: string | null;
-  firebaseAdminEmail: string | null;
   feedbackActionError: string | null;
 }
 
@@ -352,7 +351,7 @@ export function renderAnalyticsDashboardView(state: DashboardState): string {
 
       <!-- Karta 5: Zpětná vazba od uživatelů -->
       <div class="bg-white rounded-sm border border-zinc-200 shadow-xs overflow-hidden mb-8">
-        <div class="p-5 border-b border-zinc-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div class="p-5 border-b border-zinc-200 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
           <div>
             <div class="flex items-center gap-2">
               <h2 class="text-sm font-bold text-zinc-900">Zpětná vazba od uživatelů</h2>
@@ -361,19 +360,6 @@ export function renderAnalyticsDashboardView(state: DashboardState): string {
               </span>
             </div>
             <p class="text-[11px] text-zinc-500 mt-0.5">Textové vzkazy z formuláře v horní liště seřazené od nejnovějších</p>
-          </div>
-          <div class="flex items-center gap-2 shrink-0">
-            ${
-              state.firebaseAdminEmail
-                ? `<span class="text-[11px] font-mono text-zinc-600 bg-zinc-50 border border-zinc-200 px-2.5 py-1 rounded-xs">Správce: ${escapeHtml(state.firebaseAdminEmail)}</span>`
-                : `<button
-                    type="button"
-                    onclick="window.calcSignInAdminGoogle()"
-                    class="px-3 py-1.5 rounded-sm bg-zinc-100 hover:bg-zinc-200 text-zinc-800 border border-zinc-200 text-xs font-semibold transition-colors cursor-pointer whitespace-nowrap"
-                  >
-                    Ověřit Google účet pro mazání
-                  </button>`
-            }
           </div>
         </div>
 
@@ -413,7 +399,7 @@ export function renderAnalyticsDashboardView(state: DashboardState): string {
 
               return `
                 <div class="p-4 sm:p-5 hover:bg-zinc-50 transition-colors">
-                  <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                  <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
                     <div class="flex flex-wrap items-center gap-1.5">
                       ${
                         fb.electionId
@@ -425,25 +411,25 @@ export function renderAnalyticsDashboardView(state: DashboardState): string {
                           ? `<span class="px-2 py-0.5 rounded-xs bg-zinc-100 text-zinc-700 text-[10px] font-semibold border border-zinc-200">${escapeHtml(fb.calculatorLength)} verze</span>`
                           : ''
                       }
+                      <span class="text-[11px] text-zinc-400 font-mono ml-1">${dateStr}</span>
                     </div>
-                    <div class="flex items-center gap-2.5">
-                      <span class="text-[11px] text-zinc-400 font-mono">${dateStr}</span>
+                    <div class="flex items-center gap-2 shrink-0">
                       ${
                         isDeleting
-                          ? `<span class="px-2 py-0.5 rounded-xs bg-zinc-100 text-zinc-500 text-[11px] font-semibold border border-zinc-200">Mažu…</span>`
+                          ? `<span class="px-2.5 py-1 rounded-xs bg-zinc-100 text-zinc-500 text-xs font-semibold border border-zinc-200">Mažu…</span>`
                           : isConfirming
                             ? `<div class="inline-flex items-center gap-1.5">
                                 <button
                                   type="button"
                                   onclick="window.calcConfirmDeleteFeedback('${safeId}')"
-                                  class="px-2.5 py-0.5 rounded-xs bg-red-600 hover:bg-red-700 text-white text-[11px] font-semibold transition-colors cursor-pointer whitespace-nowrap"
+                                  class="px-2.5 py-1 rounded-xs bg-red-600 hover:bg-red-700 text-white text-xs font-semibold transition-colors cursor-pointer whitespace-nowrap"
                                 >
                                   Potvrdit smazání
                                 </button>
                                 <button
                                   type="button"
                                   onclick="window.calcCancelDeleteFeedback()"
-                                  class="px-2 py-0.5 rounded-xs bg-white hover:bg-zinc-100 text-zinc-700 border border-zinc-300 text-[11px] font-medium transition-colors cursor-pointer whitespace-nowrap"
+                                  class="px-2.5 py-1 rounded-xs bg-white hover:bg-zinc-100 text-zinc-700 border border-zinc-300 text-xs font-medium transition-colors cursor-pointer whitespace-nowrap"
                                 >
                                   Zrušit
                                 </button>
@@ -452,9 +438,9 @@ export function renderAnalyticsDashboardView(state: DashboardState): string {
                                 type="button"
                                 onclick="window.calcRequestDeleteFeedback('${safeId}')"
                                 title="Smazat tuto zpětnou vazbu"
-                                class="px-2 py-0.5 rounded-xs bg-white hover:bg-red-50 text-zinc-500 hover:text-red-700 border border-zinc-200 hover:border-red-200 text-[11px] font-semibold transition-colors cursor-pointer inline-flex items-center gap-1 whitespace-nowrap"
+                                class="px-2.5 py-1 rounded-xs bg-red-50 hover:bg-red-100 text-red-700 border border-red-200 text-xs font-semibold transition-colors cursor-pointer inline-flex items-center gap-1.5 whitespace-nowrap"
                               >
-                                <svg class="w-3 h-3 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <svg class="w-3.5 h-3.5 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                                   <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
                                 </svg>
                                 <span>Smazat</span>
