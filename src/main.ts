@@ -17,13 +17,18 @@ import {
 } from './services/adminAuthService.ts';
 import { renderSurveyView, SurveyState } from './components/DemographicSurveyModal.ts';
 import { renderAnalyticsDashboardView, DashboardState } from './components/AnalyticsDashboardView.ts';
-import { renderBallotShareSection, BallotShareState } from './components/BallotShareSection.ts';
+import {
+  renderBallotShareSection,
+  renderInlineShareCardSection,
+  BallotShareState
+} from './components/BallotShareSection.ts';
 import { renderFeedbackModal, FeedbackState } from './components/FeedbackModal.ts';
 import { submitFeedback, CalculatorLengthLabel } from './services/feedbackService.ts';
 import {
   generateBallotCardDataUrl,
   downloadBallotCard,
-  shareBallotCard
+  shareBallotCard,
+  copyBallotCardImage
 } from './services/ballotCardGenerator.ts';
 
 interface AppState {
@@ -1176,26 +1181,14 @@ function renderResultsView(): string {
         </div>
       </div>
 
-      <!-- Akční tlačítka -->
+      <!-- Sdílecí karta výsledku ke stažení -->
+      ${renderInlineShareCardSection(state.year, state.partyScores, state.ballotShareState)}
+
+      <!-- Navigační akce na konci výsledků -->
       <div class="flex flex-wrap items-center justify-center gap-3">
         <button 
-          onclick="window.calcOpenBallotModal()"
-          class="px-5 py-2.5 rounded-sm bg-stone-900 hover:bg-stone-800 text-white font-semibold text-xs tracking-tight transition-all cursor-pointer shadow-sm border border-stone-800 flex items-center gap-2 active:scale-95"
-        >
-          <svg class="w-4 h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.368 2.684 3 3 0 00-5.368-2.684z" />
-          </svg>
-          <span>Sdílet výsledek</span>
-        </button>
-        <button 
-          onclick="window.calcShareResult()"
-          class="px-5 py-2.5 rounded-sm bg-white hover:bg-stone-50 text-stone-800 border border-stone-300 font-semibold text-xs tracking-tight transition-colors cursor-pointer"
-        >
-          Kopírovat text
-        </button>
-        <button 
           onclick="window.calcSetView('home')"
-          class="px-5 py-2.5 rounded-sm bg-white hover:bg-stone-50 text-stone-800 border border-stone-300 font-semibold text-xs tracking-tight transition-colors cursor-pointer"
+          class="px-5 py-2.5 rounded-sm bg-white hover:bg-zinc-50 text-zinc-900 border border-zinc-300 font-semibold text-xs tracking-tight transition-colors cursor-pointer"
         >
           Vyzkoušet jiný volební rok
         </button>
@@ -1822,6 +1815,7 @@ declare global {
     calcShareResult: () => void;
     calcShareBallot: () => void;
     calcDownloadBallot: () => void;
+    calcCopyBallotImage: () => void;
     calcOpenBallotModal: () => void;
     calcCloseBallotModal: () => void;
     calcOpenShareModal: () => void;
@@ -2047,22 +2041,41 @@ window.calcShareBallot = async () => {
 };
 
 window.calcDownloadBallot = async () => {
-  showToast('Stahuji výsledek v HD rozlišení...');
   try {
     await downloadBallotCard({
       year: state.year,
       quizMode: state.quizMode,
       scores: state.partyScores
     });
-    showToast('Výsledek byl stažen (PNG)');
+    showToast('Karta výsledku byla stažena (PNG)');
   } catch (err) {
     console.error('Chyba při stahování:', err);
-    showToast('Nepodařilo se stáhnout výsledek');
+    showToast('Nepodařilo se stáhnout kartu výsledku');
+  }
+};
+
+window.calcCopyBallotImage = async () => {
+  try {
+    const res = await copyBallotCardImage({
+      year: state.year,
+      quizMode: state.quizMode,
+      scores: state.partyScores
+    });
+    if (res.success) {
+      showToast('Obrázek karty byl zkopírován do schránky');
+    } else {
+      window.calcShareResult();
+    }
+  } catch {
+    window.calcShareResult();
   }
 };
 
 window.calcOpenBallotModal = () => {
   state.ballotShareState.isModalOpen = true;
+  if (!state.ballotShareState.previewDataUrl && !state.ballotShareState.isGenerating) {
+    initBallotShareCard();
+  }
   document.body.classList.add('overflow-hidden');
   renderApp();
 };
@@ -2078,13 +2091,13 @@ window.calcCloseShareModal = window.calcCloseBallotModal;
 
 window.calcShareResult = () => {
   const top = state.partyScores[0];
-  const shareText = top 
-    ? `V Historické volební kalkulačce pro rok ${state.year} mi vyšla nejvyšší shoda s: ${top.party.fullName} (${top.matchPercentage} %)!`
-    : `Vyzkoušejte Historickou volební kalkulačku (1920, 1946, 1990)!`;
+  const shareText = top
+    ? `V roce ${state.year} bych volil/a ${top.party.shortName} (${top.matchPercentage} % shoda). historickakalkulacka.cz`
+    : `Historická volební kalkulačka (1920, 1946, 1990) – historickakalkulacka.cz`;
 
   if (navigator.clipboard) {
     navigator.clipboard.writeText(shareText).then(() => {
-      showToast('Zkopírováno do schránky');
+      showToast('Text zkopírován do schránky');
     }).catch(() => {
       showToast(shareText);
     });
