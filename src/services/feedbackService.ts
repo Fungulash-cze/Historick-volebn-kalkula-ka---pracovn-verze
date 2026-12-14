@@ -1,4 +1,4 @@
-import { collection, addDoc, getDocs, serverTimestamp, Timestamp } from 'firebase/firestore';
+import { collection, addDoc, getDocs, doc, deleteDoc, serverTimestamp, Timestamp } from 'firebase/firestore';
 import { db, auth } from '../firebase.ts';
 import { ElectionYear, FeedbackEntry } from '../types.ts';
 
@@ -142,3 +142,20 @@ export async function fetchAllFeedback(): Promise<FeedbackEntry[]> {
   }
 }
 
+/**
+ * Smaže konkrétní záznam zpětné vazby z kolekce `feedback` ve Firestore.
+ * Vyžaduje oprávnění administrátora (ověřeno v bezpečnostních pravidlech Firestore).
+ */
+export async function deleteFeedbackEntry(feedbackId: string): Promise<void> {
+  const cleanId = typeof feedbackId === 'string' ? feedbackId.trim() : '';
+  if (!cleanId || cleanId.length > 128 || !/^[a-zA-Z0-9_-]+$/.test(cleanId)) {
+    throw new Error('Neplatné ID záznamu zpětné vazby.');
+  }
+
+  const path = `feedback/${cleanId}`;
+  try {
+    await deleteDoc(doc(db, 'feedback', cleanId));
+  } catch (error) {
+    handleFirestoreError(error, OperationType.DELETE, path);
+  }
+}

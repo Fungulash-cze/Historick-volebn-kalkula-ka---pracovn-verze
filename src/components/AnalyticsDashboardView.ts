@@ -7,6 +7,10 @@ export interface DashboardState {
   isAuthenticated: boolean;
   authError: string | null;
   isVerifying: boolean;
+  confirmDeleteFeedbackId: string | null;
+  deletingFeedbackId: string | null;
+  firebaseAdminEmail: string | null;
+  feedbackActionError: string | null;
 }
 
 function escapeHtml(str: string): string {
@@ -348,7 +352,7 @@ export function renderAnalyticsDashboardView(state: DashboardState): string {
 
       <!-- Karta 5: Zpětná vazba od uživatelů -->
       <div class="bg-white rounded-sm border border-zinc-200 shadow-xs overflow-hidden mb-8">
-        <div class="p-5 border-b border-zinc-200 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+        <div class="p-5 border-b border-zinc-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div>
             <div class="flex items-center gap-2">
               <h2 class="text-sm font-bold text-zinc-900">Zpětná vazba od uživatelů</h2>
@@ -358,7 +362,38 @@ export function renderAnalyticsDashboardView(state: DashboardState): string {
             </div>
             <p class="text-[11px] text-zinc-500 mt-0.5">Textové vzkazy z formuláře v horní liště seřazené od nejnovějších</p>
           </div>
+          <div class="flex items-center gap-2 shrink-0">
+            ${
+              state.firebaseAdminEmail
+                ? `<span class="text-[11px] font-mono text-zinc-600 bg-zinc-50 border border-zinc-200 px-2.5 py-1 rounded-xs">Správce: ${escapeHtml(state.firebaseAdminEmail)}</span>`
+                : `<button
+                    type="button"
+                    onclick="window.calcSignInAdminGoogle()"
+                    class="px-3 py-1.5 rounded-sm bg-zinc-100 hover:bg-zinc-200 text-zinc-800 border border-zinc-200 text-xs font-semibold transition-colors cursor-pointer whitespace-nowrap"
+                  >
+                    Ověřit Google účet pro mazání
+                  </button>`
+            }
+          </div>
         </div>
+
+        ${
+          state.feedbackActionError
+            ? `
+          <div class="px-5 py-3 bg-red-50 border-b border-red-200 text-red-800 text-xs flex items-start justify-between gap-3">
+            <span>${escapeHtml(state.feedbackActionError)}</span>
+            <button
+              type="button"
+              onclick="window.calcCancelDeleteFeedback()"
+              class="text-red-700 hover:text-red-900 font-bold cursor-pointer shrink-0"
+              aria-label="Zavřít chybu"
+            >
+              ✕
+            </button>
+          </div>
+        `
+            : ''
+        }
 
         <div class="divide-y divide-zinc-200 max-h-[480px] overflow-y-auto">
           ${feedbacks
@@ -372,6 +407,10 @@ export function renderAnalyticsDashboardView(state: DashboardState): string {
                     minute: '2-digit'
                   })
                 : 'Čas neznámý';
+              const safeId = escapeHtml(fb.id).replace(/'/g, "\\'");
+              const isConfirming = state.confirmDeleteFeedbackId === fb.id;
+              const isDeleting = state.deletingFeedbackId === fb.id;
+
               return `
                 <div class="p-4 sm:p-5 hover:bg-zinc-50 transition-colors">
                   <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
@@ -387,7 +426,41 @@ export function renderAnalyticsDashboardView(state: DashboardState): string {
                           : ''
                       }
                     </div>
-                    <span class="text-[11px] text-zinc-400 font-mono">${dateStr}</span>
+                    <div class="flex items-center gap-2.5">
+                      <span class="text-[11px] text-zinc-400 font-mono">${dateStr}</span>
+                      ${
+                        isDeleting
+                          ? `<span class="px-2 py-0.5 rounded-xs bg-zinc-100 text-zinc-500 text-[11px] font-semibold border border-zinc-200">Mažu…</span>`
+                          : isConfirming
+                            ? `<div class="inline-flex items-center gap-1.5">
+                                <button
+                                  type="button"
+                                  onclick="window.calcConfirmDeleteFeedback('${safeId}')"
+                                  class="px-2.5 py-0.5 rounded-xs bg-red-600 hover:bg-red-700 text-white text-[11px] font-semibold transition-colors cursor-pointer whitespace-nowrap"
+                                >
+                                  Potvrdit smazání
+                                </button>
+                                <button
+                                  type="button"
+                                  onclick="window.calcCancelDeleteFeedback()"
+                                  class="px-2 py-0.5 rounded-xs bg-white hover:bg-zinc-100 text-zinc-700 border border-zinc-300 text-[11px] font-medium transition-colors cursor-pointer whitespace-nowrap"
+                                >
+                                  Zrušit
+                                </button>
+                              </div>`
+                            : `<button
+                                type="button"
+                                onclick="window.calcRequestDeleteFeedback('${safeId}')"
+                                title="Smazat tuto zpětnou vazbu"
+                                class="px-2 py-0.5 rounded-xs bg-white hover:bg-red-50 text-zinc-500 hover:text-red-700 border border-zinc-200 hover:border-red-200 text-[11px] font-semibold transition-colors cursor-pointer inline-flex items-center gap-1 whitespace-nowrap"
+                              >
+                                <svg class="w-3 h-3 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+                                </svg>
+                                <span>Smazat</span>
+                              </button>`
+                      }
+                    </div>
                   </div>
                   <p class="text-xs sm:text-sm text-zinc-800 leading-relaxed whitespace-pre-wrap">${escapeHtml(fb.text)}</p>
                 </div>

@@ -13,7 +13,10 @@ import {
 import {
   verifyAdminPassword,
   isAdminSessionActive,
-  logoutAdminSession
+  logoutAdminSession,
+  getCurrentFirebaseAdminEmail,
+  signInAdminWithGoogle,
+  subscribeAdminAuthChange
 } from './services/adminAuthService.ts';
 import { renderSurveyView, SurveyState } from './components/DemographicSurveyModal.ts';
 import { renderAnalyticsDashboardView, DashboardState } from './components/AnalyticsDashboardView.ts';
@@ -23,7 +26,11 @@ import {
   BallotShareState
 } from './components/BallotShareSection.ts';
 import { renderFeedbackModal, FeedbackState } from './components/FeedbackModal.ts';
-import { submitFeedback, CalculatorLengthLabel } from './services/feedbackService.ts';
+import {
+  submitFeedback,
+  deleteFeedbackEntry,
+  CalculatorLengthLabel
+} from './services/feedbackService.ts';
 import {
   generateBallotCardDataUrl,
   downloadBallotCard,
@@ -89,7 +96,11 @@ const state: AppState = {
     selectedCorrelationParty: null,
     isAuthenticated: isAdminSessionActive(),
     authError: null,
-    isVerifying: false
+    isVerifying: false,
+    confirmDeleteFeedbackId: null,
+    deletingFeedbackId: null,
+    firebaseAdminEmail: getCurrentFirebaseAdminEmail(),
+    feedbackActionError: null
   },
   ballotShareState: {
     previewDataUrl: null,
@@ -240,8 +251,19 @@ function handleAdminLogout() {
   state.dashboardState.isAuthenticated = false;
   state.dashboardState.summary = null;
   state.dashboardState.authError = null;
+  state.dashboardState.confirmDeleteFeedbackId = null;
+  state.dashboardState.deletingFeedbackId = null;
+  state.dashboardState.firebaseAdminEmail = null;
+  state.dashboardState.feedbackActionError = null;
   renderApp();
 }
+
+subscribeAdminAuthChange((email) => {
+  state.dashboardState.firebaseAdminEmail = email;
+  if (state.view === 'admin') {
+    renderApp();
+  }
+});
 
 
 function startQuiz(year: ElectionYear, mode?: 'standard' | 'expanded') {
@@ -1845,6 +1867,10 @@ declare global {
     calcCloseFeedbackModal: () => void;
     calcUpdateFeedbackText: (text: string) => void;
     calcSubmitFeedback: () => void;
+    calcSignInAdminGoogle: () => void;
+    calcRequestDeleteFeedback: (feedbackId: string) => void;
+    calcCancelDeleteFeedback: () => void;
+    calcConfirmDeleteFeedback: (feedbackId: string) => void;
   }
 }
 
@@ -2014,6 +2040,81 @@ window.calcVerifyPassword = () => {
 
 window.calcAdminLogout = () => {
   handleAdminLogout();
+};
+
+function formatAdminDeleteError(err: unknown): string {
+  const msg = err instanceof Error ? err.message : String(err);
+  if (msg.includes('auth/popup-closed-by-user') || msg.includes('auth/cancelled-popup-request')) {
+    return 'Přihlášení přes Google bylo zrušeno.';
+  }
+  if (msg.includes('auth/unauthorized-domain')) {
+    return 'Tato doména zatím není povolena ve Firebase Auth (Authentication → Settings → Authorized domains). Přidejte ji tam, nebo smažte zprávu přes odkaz v AI Studiu.';
+  }
+  if (msg.includes('permission-denied') || msg.includes('Missing or insufficient permissions')) {
+    return 'Přihlášený Google účet nemá oprávnění správce ke smazání záznamu. Přihlaste se prosím správcovským účtem Google.';
+  }
+  return 'Nepodařilo se smazat zpětnou vazbu. Zkuste to prosím znovu.';
+}
+
+window.calcSignInAdminGoogle = async () => {
+  state.dashboardState.feedbackActionError = null;
+  renderApp();
+  try {
+    const email = await signInAdminWithGoogle();
+    state.dashboardState.firebaseAdminEmail = email;
+    showToast(email ? `Ověřeno jako ${email}` : 'Google účet byl ověřen');
+    renderApp();
+  } catch (err) {
+    state.dashboardState.feedbackActionError = formatAdminDeleteError(err);
+    renderApp();
+  }
+};
+
+window.calcRequestDeleteFeedback = (feedbackId: string) => {
+  state.dashboardState.confirmDeleteFeedbackId = feedbackId;
+  state.dashboardState.feedbackActionError = null;
+  renderApp();
+};
+
+window.calcCancelDeleteFeedback = () => {
+  state.dashboardState.confirmDeleteFeedbackId = null;
+  state.dashboardState.feedbackActionError = null;
+  renderApp();
+};
+
+window.calcConfirmDeleteFeedback = async (feedbackId: string) => {
+  if (!state.dashboardState.isAuthenticated || state.dashboardState.deletingFeedbackId) return;
+
+  state.dashboardState.feedbackActionError = null;
+  state.dashboardState.deletingFeedbackId = feedbackId;
+  renderApp();
+
+  try {
+    if (!getCurrentFirebaseAdminEmail()) {
+      const email = await signInAdminWithGoogle();
+      state.dashboardState.firebaseAdminEmail = email;
+    }
+
+    await deleteFeedbackEntry(feedbackId);
+
+    if (state.dashboardState.summary) {
+      state.dashboardState.summary = {
+        ...state.dashboardState.summary,
+        feedbacks: state.dashboardState.summary.feedbacks.filter((f) => f.id !== feedbackId)
+      };
+    }
+
+    state.dashboardState.confirmDeleteFeedbackId = null;
+    state.dashboardState.deletingFeedbackId = null;
+    showToast('Zpětná vazba byla smazána');
+    renderApp();
+  } catch (err) {
+    console.error('Chyba při mazání zpětné vazby:', err);
+    state.dashboardState.deletingFeedbackId = null;
+    state.dashboardState.confirmDeleteFeedbackId = null;
+    state.dashboardState.feedbackActionError = formatAdminDeleteError(err);
+    renderApp();
+  }
 };
 
 window.calcShareBallot = async () => {

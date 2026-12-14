@@ -1,3 +1,6 @@
+import { signInWithPopup, signOut, onAuthStateChanged } from 'firebase/auth';
+import { auth, googleProvider } from '../firebase.ts';
+
 // Kryptografický hash administrátorského hesla (SHA-256)
 // Původní heslo není v kódu uloženo, je bezpečně ověřováno jednocestným hashem
 const ADMIN_PASSWORD_HASH =
@@ -45,7 +48,7 @@ export function isAdminSessionActive(): boolean {
 }
 
 /**
- * Odhlásí administrátora a smaže relaci z paměti prohlížeče.
+ * Odhlásí administrátora a smaže relaci z paměti prohlížeče i z Firebase Auth.
  */
 export function logoutAdminSession(): void {
   try {
@@ -53,4 +56,31 @@ export function logoutAdminSession(): void {
   } catch {
     // Ignore error
   }
+  signOut(auth).catch(() => {});
+}
+
+/**
+ * Vrátí e-mail aktuálně přihlášeného uživatele ve Firebase Auth (pro ověření administrátorských zápisů).
+ */
+export function getCurrentFirebaseAdminEmail(): string | null {
+  return auth.currentUser?.email ?? null;
+}
+
+/**
+ * Přihlásí administrátora přes Google účet (vyžadováno bezpečnostními pravidly Firestore pro mazání dat).
+ */
+export async function signInAdminWithGoogle(): Promise<string | null> {
+  const result = await signInWithPopup(auth, googleProvider);
+  return result.user.email ?? null;
+}
+
+/**
+ * Sleduje změny přihlášení ve Firebase Auth.
+ */
+export function subscribeAdminAuthChange(
+  callback: (email: string | null) => void
+): () => void {
+  return onAuthStateChanged(auth, (user) => {
+    callback(user?.email ?? null);
+  });
 }
